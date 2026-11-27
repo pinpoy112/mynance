@@ -100,8 +100,8 @@ function csv(){dl('mynance.csv','\ufeffdate,type,name,amount,category,paid\n'+S.
 function bk(){dl('mynance-backup.json',JSON.stringify(S))}
 function rs(f){if(!f)return;f.text().then(s=>{try{const d=JSON.parse(s);if(!Array.isArray(d.tx))throw 0;if(confirm(t('conf'))){S={...D0(),...d};save();render()}}catch(e){alert('Invalid file')}})}
 function sheet(h){$('#ov').innerHTML=`<div class="sheet" onclick="if(event.target==this)this.remove()"><div>${h}</div></div>`}
-function addSheet(){sheet(`<h3>+</h3><div class="g">${[['exp','💸',t('exp')],['inc','💰',t('inc')],['bill','📅',t('bills')],['sav','🐷',t('sav')],['debt','💳',t('debt')],['tr','🔁',t('tr')]].map(([k,i,n])=>`<button class="btn s" onclick="form('${k}')" style="padding:18px">${i}<br>${n}</button>`).join('')}</div>`)}
-function form(k){const cats=catList().map((n,i)=>`<option value="${i}">${C(i)}</option>`).join(''),isD=k=='debt',isS=k=='sav';
+function addSheet(){sheet(`<h3>+</h3><div class="g">${[['exp','💸',t('exp')],['inc','💰',t('inc')],['bill','📅',t('bills')],['sav','🐷',t('sav')],['debt','💳',t('debt')],['tr','🔁',t('tr')]].map(([k,i,n])=>`<button class="btn s" onclick="addForm('${k}')" style="padding:18px">${i}<br>${n}</button>`).join('')}</div>`)}
+function addForm(k){const cats=catList().map((n,i)=>`<option value="${i}">${C(i)}</option>`).join(''),isD=k=='debt',isS=k=='sav';
 sheet(`<h3>${k=='bill'?t('bills'):t(k=='exp'?'exp':k=='inc'?'inc':k=='sav'?'sav':k=='tr'?'tr':'debt')}</h3><input id="f_n" placeholder="${t('name')}" autofocus><input id="f_a" type="number" inputmode="decimal" placeholder="${isD?t('total'):t('amt')}">
 ${isD?`<input id="f_m" type="number" inputmode="decimal" placeholder="${t('monthly')}"><input id="f_c" type="number" inputmode="numeric" placeholder="${t('n')}"><input id="f_p" type="number" placeholder="${t('paidn')}" value="0">`:''}
 ${k=='exp'||k=='bill'?`<select id="f_cat">${cats}</select>`:''}${isS?`<select id="f_g">${S.goals.map((g,i)=>`<option value="${i}">${esc(g.name)}</option>`).join('')}</select>`:''}
